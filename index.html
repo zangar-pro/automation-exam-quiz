@@ -3,6 +3,51 @@
 body{background:var(--bg)}.layout{max-width:790px}header{margin-bottom:18px}.hero{padding:8px 0 16px}h1{font-size:clamp(30px,5vw,44px)}.panel{padding:clamp(15px,3vw,24px)}.stats{margin-bottom:14px}.stat strong{font-size:24px}.mode{min-height:0;padding:14px}.mode-list{grid-template-columns:repeat(3,1fr)}.mode.selected{color:var(--accent)}.mode b{font-size:15px}.mode small{line-height:1.4}.mode{display:flex;align-items:start}.ghost,.accent{min-height:44px}.row{flex-wrap:wrap}button{transition:transform .16s,background .18s,border-color .18s}button:active{transform:scale(.96)}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{flex:1;padding:10px 8px}.bar{display:flex;overflow:hidden;border-radius:9px;height:10px;background:var(--border);margin:12px 0}.bar i{transition:width .4s}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px}.legend i{display:inline-block;border-radius:3px;width:10px;height:10px;margin-right:5px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:5px;margin:12px 0 22px}.tile{font-size:13px;font-weight:700;min-height:38px;border-radius:9px;background:color-mix(in srgb,var(--tone) 15%,var(--bg));color:var(--tone);border:1px solid color-mix(in srgb,var(--tone) 47%,var(--bg))}.tile.active{outline:2px solid white}.hint{font-size:13px;color:var(--muted);margin:12px 0}.sticky{position:sticky;bottom:0;background:var(--panel);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:1}.answer{align-items:center}.answertext{min-width:0}.answer.selected .letter{background:var(--blue);color:#071521}.settings label{font-size:15px;color:var(--text);margin:16px 0;display:flex;align-items:center;justify-content:space-between}.settings select{width:55%}.settings input{width:22px;height:22px}.question{font-size:clamp(18px,3vw,23px)}.detail{white-space:pre-wrap;overflow-wrap:anywhere}.brand{cursor:pointer}.ghost.on{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.score{font-variant-numeric:tabular-nums}html[data-theme=oled]{--bg:#000;--panel:#000;--border:#303033;--muted:#aaaab1;--text:#fafafa;color-scheme:dark}html[data-theme=oled] :is(.ghost,.mode,.answer,.letter,select,input,.notice,.feedback,.progress,.tile){background:#000;box-shadow:inset 0 0 0 1px var(--border)}html[data-theme=oled] .selected{border-color:var(--blue);color:var(--blue)}html[data-theme=oled] .correct{color:var(--accent);border-color:var(--accent)}html[data-theme=oled] .wrong{color:var(--bad);border-color:var(--bad)}html[data-theme=oled] .on{outline:1px solid var(--accent)}html[data-theme=oled] .letter{color:inherit}html[data-theme=oled] .tile{box-shadow:none}
 @media(max-width:550px){.mode-list{grid-template-columns:1fr}.mode{flex-direction:row;justify-content:space-between;align-items:center;padding:13px;gap:10px}.mode small{text-align:right}.stat{padding:11px 8px}.stat strong{font-size:21px}.fields{grid-template-columns:1fr}.tabs button{font-size:13px}.quizhead{gap:4px}.quizhead strong{font-size:14px}.brand{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){html:not(.still) .enter{animation:arrive .24s ease-out}html:not(.still) .feedback{animation:arrive .18s ease-out}html:not(.still) .answer.selected .letter{animation:pop .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(9px)}}@keyframes pop{50%{transform:scale(1.14)}}}html.still *{transition:none!important;animation:none!important}.lesson{line-height:1.55;margin:16px 0 8px;overflow-wrap:anywhere}.lesson h4{margin:0 0 4px;color:var(--blue);font-size:14px}.lesson p{margin:0 0 12px;font-size:15px}.lesson .memo{border-left:3px solid var(--accent);padding:2px 0 2px 12px}.memo h4{color:var(--accent)}.memo p{margin:0}.feedback{scroll-margin-top:12px;overflow-wrap:anywhere}.review-item summary{font-weight:600;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}.review-item summary::marker{color:var(--accent)}.lesson .notice{font-size:13px}.lesson details{margin-top:12px}.lesson summary{color:var(--gold);font-weight:500}.lesson details p{font-size:13px;margin-top:6px}
+
+.layout:has(.dash){max-width:720px;padding:16px 16px max(30px,env(safe-area-inset-bottom))}
+.layout:has(.dash) header{margin:0 1px 18px}
+.layout:has(.dash) #homeBtn{background:transparent;border:1px solid var(--border);display:flex;align-items:center;gap:7px;font-size:13px;padding:9px 12px}
+.dash{--well:color-mix(in srgb,var(--bg) 82%,var(--panel));--edge:color-mix(in srgb,var(--muted) 29%,var(--bg));font-variant-numeric:tabular-nums}
+.dash svg,header svg{vertical-align:middle;flex:none}
+.dash button{min-height:44px}
+.dash .sheet{background:var(--panel);border-radius:22px;border:1px solid var(--border);padding:18px;margin:0 0 14px}
+.dash h1,.dash h2{margin:0;letter-spacing:-.035em;font-size:21px;font-weight:740;line-height:1.28}
+.dash .line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dash .resumeCard{display:block;width:100%;text-align:left;background:var(--accent);color:#082c24;border-radius:19px;padding:15px 18px;margin-bottom:16px}
+.resumeCard .line{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.resumeCard small{font-size:13px;font-weight:550;display:block;margin:3px 0 10px}
+.resumeTrack{height:5px;background:#102a242b;border-radius:8px;display:block;overflow:hidden}
+.resumeTrack i{display:block;background:#104f41;height:100%;border-radius:8px}
+.dash .modes,.dash .amounts{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0 0}
+.dash .modes button,.dash .amounts button{background:var(--well);border:1px solid var(--edge);font-weight:650;color:var(--muted);padding:7px 0;font-size:14px;border-radius:12px}
+.dash .modes button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px}
+.dash .modes button[aria-pressed=true],.dash .amounts button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 11%,var(--panel));color:var(--accent);border-color:var(--accent)}
+.dash .amounts{margin:7px 0 0;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.dash .amounts button{border-radius:10px;font-size:15px}
+.dash .field{display:block;color:var(--muted);font-size:13px;font-weight:550;margin:14px 0 0}
+.dash select{font-size:16px;font-weight:550;min-height:46px;border-radius:12px;background:var(--well);border-color:var(--edge);padding:9px 11px;margin-top:6px}
+.dash #summary{font-size:14px;margin:14px 0 10px;line-height:1.4;color:var(--muted)}
+.dash .launch{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;border-radius:15px;min-height:53px;padding:11px}
+.dash .second{color:var(--accent);background:var(--well);border:1px solid var(--accent)}
+.dash .tune{background:transparent;color:var(--muted);font-size:13px;padding:2px 5px;display:flex;align-items:center;gap:6px;margin:-8px -4px}
+.dash .tune[aria-expanded=true]{color:var(--accent)}
+.dash .advanced{margin-top:12px;border-top:1px solid var(--border)}
+.dash .advanced label{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px;min-height:45px;color:var(--text);font-size:14px;font-weight:500}
+.dash .advanced input{width:21px;height:21px}
+.dash .progressButton{display:flex;align-items:center;width:100%;text-align:left;color:var(--text);gap:15px}
+.dash .progressButton strong{display:block;font-size:18px;letter-spacing:-.03em}
+.dash .progressButton small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.dash .ring{flex:none;width:72px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--fill),var(--border) 0)}
+.dash .ring b{background:var(--panel);width:60px;height:60px;display:grid;place-items:center;border-radius:50%;font-size:18px;letter-spacing:-.04em}
+.dash .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dash .quick button{display:flex;gap:8px;justify-content:center;align-items:center;min-height:54px;font-size:14px;color:var(--text);font-weight:650;border:1px solid var(--border);background:var(--panel);border-radius:15px}
+.dash .quick svg{color:var(--accent)}
+.dash .foot{font-size:13px;color:var(--muted);padding:0 4px}
+.dash summary{padding:10px 0}
+.dash .resetFilters{width:100%;margin-top:8px}
+html[data-theme=oled] .dash button[aria-pressed=true]{background:#000}
+@media(max-width:500px){.dash .modes button{flex-direction:column;gap:4px;font-size:13px;min-height:63px}.dash .sheet{padding:15px}.layout:has(.dash){padding:12px 13px 30px}.layout:has(.dash) header{margin-bottom:12px}}
+@media(max-width:365px){.dash .sheet{padding:12px}.dash .amounts button,.dash .quick button{font-size:13px}.dash .quick{gap:6px}.dash .progressButton{gap:9px}.dash .tune{font-size:12px}.layout:has(.dash) #homeBtn{padding:8px;font-size:12px}.dash h1{font-size:18px}.dash .ring{width:62px}.dash .ring b{width:52px;height:52px;font-size:16px}}
 </style></head><body><div class="layout"><header><div class="brand"><div class="logo">↯</div><span>Automation<span>Quiz</span></span></div><button class="ghost" id="homeBtn">Главная</button></header><p class="notice" id="warning" hidden>Браузер не сохранил прогресс. Проверь доступ к хранилищу.</p><main id="app"></main></div><script src="questions.js"></script><script>
 'use strict';
 const bank=window.QUESTION_BANK, $=s=>document.querySelector(s), app=$('#app');
@@ -73,25 +118,57 @@ function legend(list){return '<div class="legend">'+tally(list).map((n,i)=>'<spa
 function choice(k,label){return '<label><input type="checkbox" id="'+k+'" '+(cfg[k]?'checked':'')+'>'+label+'</label>'}
 function options(obj,value){return Object.entries(obj).map(([k,t])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+t+'</option>').join('')}
 const rules='Чтобы освоить вопрос, ответь верно трижды подряд. После первого успеха подожди минимум 10 минут, после второго — минимум час. Более ранний верный ответ учитывается в точности, но не повышает уровень. Ошибка или пропуск обнуляет серию. Через сутки освоенный вопрос снова доступен для планового повторения.';
+function glyph(name,size=19){
+ const paths={
+ prefs:'M4 7h5m4 0h7M4 17h10m4 0h2M9 4v6m8 4v6',
+ practice:'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0ZM12 6v14',
+ exam:'M9 3h6v4H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6',
+ mistakes:'M4 10a8 8 0 1 1 .8 7M4 4v6h6M12 9v4m0 3v.1',
+ arrow:'M4 12h16m-6-6 6 6-6 6',
+ map:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ bank:'M3 4h13v16H3zM7 8h5M7 12h4M20 6v12',
+ right:'M9 6l6 6-6 6',
+ gear:'M10 3h4l.5 2.3 2 .9 2.1-1.1 2 3.5-1.8 1.5v3.8l1.8 1.5-2 3.5-2.1-1.1-2 .9L14 21h-4l-.5-2.3-2-.9-2.1 1.1-2-3.5 1.8-1.5v-3.8L3.4 8.6l2-3.5 2.1 1.1 2-.9ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+ };
+ return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[name]+'"/></svg>'
+}
 function showHome(){
  session=null;selected=[];
- const t=tally(bank),done=bank.length-t[0],s=storage.session,exam=cfg.mode==='exam',stats=Object.values(storage.stats),attempts=stats.reduce((a,x)=>a+x.attempts,0),hits=stats.reduce((a,x)=>a+x.correct,0);
- screen(`<div class="hero"><div class="eyebrow">Автоматизация и безопасность</div><h1>Твой прогресс</h1><div class="row"><strong>Пройдено ${done} из ${bank.length}</strong><b>${Math.round(done*100/bank.length)}%</b></div>${bar(bank)}${legend(bank)}</div>
- <div class="tabs"><button class="ghost" id="map">Карта знаний</button><button class="ghost" id="bank">База вопросов</button></div>
- <p class="hint">Точность за всё время · ${attempts?Math.round(100*hits/attempts)+'%':'—'} · Освоено ${Math.round(100*t[3]/bank.length)}%</p>
- ${s&&!s.finished?'<div class="panel row"><strong>'+modes[s.mode]+' · '+(s.pos+1)+' / '+s.queue.length+'</strong><button class="accent" id="resume">Продолжить</button></div>':''}
- <section class="panel"><h2>Новая сессия</h2><div class="mode-list">${Object.entries(modes).map(([k,v],i)=>'<button data-mode="'+k+'" class="mode '+(cfg.mode===k?'selected':'')+'"><b>'+v+'</b><small>'+['Сначала новые','Вся база случайно','Разбор промахов'][i]+'</small></button>').join('')}</div>
- <div class="fields" ${exam?'style="grid-template-columns:1fr"':''}>${exam?'':'<label>Тема<select id="topic">'+options(topics,cfg.topic)+'</select></label>'}<label>Вопросов<select id="count">${options({10:10,20:20,30:30,50:50,100:100,all:'Все'},cfg.count)}</select></label></div>
- ${exam?'<p class="hint">Все темы и все 245 вопросов участвуют на равных. Ответы и объяснения откроются в конце.</p>':'<div class="checks">'+choice('shuffle','Случайный порядок')+choice('shuffleOptions','Перемешать ответы')+choice('skipUncertain','Без спорных')+'</div>'}
- <p class="hint" id="summary"></p><div class="actions"><button class="accent" id="start">Начать</button></div></section>
- <details class="panel"><summary>Как работает освоение</summary><p>${rules}</p><p>Старые результаты сохранены. Для них серия с интервалами начинается с первого ответа после обновления.</p></details>
- <p class="hint">Ключ предварительный. У ${bank.filter(q=>q.note).length} вопросов есть примечания для сверки с курсом.</p>`,'home',view!=='home');
- const update=()=>{storage.cfg=cfg;persist();const a=pool(),n=Math.min(a.length,cfg.count==='all'?a.length:+cfg.count),fresh=Math.min(n,a.filter(q=>!stage(q)).length);
- $('#start').disabled=!n;$('#summary').textContent=!n?'Нет вопросов для этого режима и фильтра.':cfg.mode==='practice'?'Новых в серии — '+fresh+' · На повторение — '+(n-fresh):'В серии — '+n+' из '+a.length};
- update();app.querySelectorAll('select,input').forEach(el=>el.onchange=()=>{cfg[el.id]=el.type==='checkbox'?el.checked:el.value;update()});
- app.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{cfg.mode=el.dataset.mode;showHome()});
- $('#start').onclick=()=>start();$('#map').onclick=()=>{mapFilter=-1;showMap()};$('#bank').onclick=showBank;
- if($('#resume'))$('#resume').onclick=()=>{session=s;selected=s.responses[s.pos]?.slice()||[];renderQuiz()};
+ const t=tally(bank),done=bank.length-t[0],s=storage.session,active=s&&!s.finished,exam=cfg.mode==='exam',stats=Object.values(storage.stats),attempts=stats.reduce((a,x)=>a+x.attempts,0),hits=stats.reduce((a,x)=>a+x.correct,0);
+ const pct=Math.round(100*done/bank.length),answered=active?Object.keys(s.responses).length:0;
+ const resume=active?'<button class="resumeCard" id="resume"><span class="line">Продолжить '+glyph('arrow',22)+'</span><small>'+modes[s.mode]+' · Вопрос '+(s.pos+1)+' из '+s.queue.length+'</small><span class="resumeTrack"><i style="width:'+100*answered/s.queue.length+'%"></i></span></button>':'';
+ const pick=Object.entries(modes).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(cfg.mode===k)+'">'+glyph(k,21)+v+'</button>').join('');
+ const counts=['10','20','30','50','100','all'].map(k=>'<button data-count="'+k+'" aria-pressed="'+(cfg.count===k)+'">'+(k==='all'?'Все':k)+'</button>').join('');
+ const filters=exam?'':'<label class="field">Тема<select id="topic">'+options(topics,cfg.topic)+'</select></label>';
+ const tools=exam?'':'<button class="tune" id="tune" aria-expanded="false" aria-controls="advanced">'+glyph('prefs',17)+'Параметры</button>';
+ const advanced=exam?'':'<div class="advanced" id="advanced" hidden>'+choice('shuffle','Случайный порядок вопросов')+choice('shuffleOptions','Перемешать ответы')+choice('skipUncertain','Без спорных вопросов')+'</div>';
+ screen('<div class="dash">'+resume+
+ '<section class="sheet"><div class="line"><h1>'+(active?'Новый тест':'Начать тест')+'</h1>'+tools+'</div>'+
+ '<div class="modes" role="group" aria-label="Режим">'+pick+'</div>'+filters+advanced+
+ '<div class="field" id="countTitle">Количество вопросов</div><div class="amounts" role="group" aria-labelledby="countTitle">'+counts+'</div>'+
+ '<p id="summary" aria-live="polite"></p><button id="start" class="launch accent '+(active?'second':'')+'"></button><button hidden class="ghost resetFilters" id="clearFilters">Сбросить фильтры</button></section>'+
+ '<div class="quick"><button id="map">'+glyph('map')+'Карта знаний</button><button id="bank">'+glyph('bank')+'База вопросов</button></div>'+
+ '<button class="sheet progressButton" id="coverage"><span class="ring" style="--fill:'+pct+'%"><b>'+pct+'%</b></span><span style="flex:1"><strong>Пройдено '+done+' из '+bank.length+'</strong><small>Освоено '+t[3]+' · Ошибки '+t[1]+'</small><small>Точность '+(attempts?Math.round(100*hits/attempts)+'%':'—')+' · Новых '+t[0]+'</small></span>'+glyph('right',16)+'</button>'+
+ '<div class="foot"><details><summary>Как работает освоение</summary><p>'+rules+'</p><p>Старые результаты сохранены. Для них серия с интервалами начинается с первого ответа после обновления.</p></details><p>Ключ предварительный. Спорных вопросов — '+bank.filter(q=>q.note).length+'.</p></div></div>','home',view!=='home');
+ $('#homeBtn').innerHTML=glyph('gear',18)+'Настройки';
+ const update=()=>{
+ storage.cfg=cfg;persist();
+ const a=pool(),n=Math.min(a.length,cfg.count==='all'?a.length:+cfg.count),fresh=Math.min(n,a.filter(q=>!stage(q)).length);
+ const empty=!n&&cfg.mode==='mistakes'&&!t[1];
+ $('#start').disabled=!n;
+ $('#start').innerHTML=(n?(cfg.mode==='exam'?'Начать экзамен':cfg.mode==='mistakes'?'Повторить ошибки':'Начать практику')+' · '+n+glyph('arrow'):empty?'Ошибок пока нет':'Нет вопросов');
+ $('#summary').textContent=!n?(empty?'После тренировки здесь появятся вопросы с ошибками.':'В выбранной теме нет подходящих вопросов.'):exam?'Случайно из всей базы · Разбор в конце':cfg.mode==='practice'?'Новых — '+fresh+' · Повторение — '+(n-fresh):'К повторению — '+n+' из '+a.length;
+ $('#clearFilters').hidden=!!n||empty;
+ if(!exam)$('#tune').innerHTML=glyph('prefs',17)+'Параметры'+(cfg.skipUncertain||!cfg.shuffle||!cfg.shuffleOptions?' •':'');
+ };
+ update();
+ if(!exam)$('#tune').onclick=()=>{const p=$('#advanced');p.hidden=!p.hidden;$('#tune').setAttribute('aria-expanded',String(!p.hidden))};
+ $('#clearFilters').onclick=()=>{cfg.topic='all';cfg.skipUncertain=false;showHome()};
+ app.querySelectorAll('select,input').forEach(el=>el.onchange=()=>{cfg[el.id]=el.type==='checkbox'?el.checked:el.value;update()});
+ app.querySelectorAll('[data-count]').forEach(el=>el.onclick=()=>{cfg.count=el.dataset.count;app.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(el===b)));update()});
+ app.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{if(cfg.mode!==el.dataset.mode){cfg.mode=el.dataset.mode;showHome();app.querySelector('[data-mode="'+cfg.mode+'"]').focus({preventScroll:true})}});
+ $('#start').onclick=()=>start();$('#coverage').onclick=$('#map').onclick=()=>{mapFilter=-1;showMap()};$('#bank').onclick=showBank;
+ if(active)$('#resume').onclick=()=>{session=s;selected=s.responses[s.pos]?.slice()||[];renderQuiz()};
 }
 function start(ids){
  const list=ids?ids.map(id=>byId.get(id)):plan();if(!list.length){showHome();return}
